@@ -1,0 +1,31 @@
+{
+  "id": "com.BeatFlowmusic.lossless",
+  "name": "Lossless",
+  "version": "1.0.0",
+  "resources": [
+    "search",
+    "stream"
+  ],
+  "allowDownloads": 0,
+  "settings": [
+    {
+      "key": "quality",
+      "type": "select",
+      "default": "lossless",
+      "options": [
+        {
+          "label": "Lossless",
+          "value": "lossless"
+        },
+        {
+          "label": "High",
+          "value": "high"
+        },
+        {
+          "label": "Low",
+          "value": "low"
+        }
+      ]
+    }
+  ]
+}

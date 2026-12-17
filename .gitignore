@@ -1,0 +1,31 @@
+# Build & IDE
+*.iml
+.gradle/
+**/.gradle/
+.idea/
+**/.idea/
+.kotlin/
+**/.kotlin/
+.cxx/
+**/.cxx/
+.externalNativeBuild/
+**/.externalNativeBuild/
+build/
+**/build/
+captures/
+local.properties
+*.log
+.DS_Store
+
+# Node
+node_modules/
+**/node_modules/
+
+# Large release binaries & deployment zips (uploaded to GitHub Releases)
+releases/
+dist/downloads/
+**/dist/downloads/
+*.apk
+*.exe
+dist.zip
+beatflow-dist-godaddy.zip

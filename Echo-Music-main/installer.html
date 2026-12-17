@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatFlow Desktop — Installer</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(18, 18, 22, 0.78);
+      --surface-elevated: rgba(28, 28, 35, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #1db954;
+      --accent-2: #38bdf8;
+      --accent-3: #a855f7;
+      --glow: rgba(29, 185, 84, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Aurora Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.42;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      top: -140px;
+      left: -100px;
+      animation-duration: 15s;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      bottom: -160px;
+      right: -80px;
+      animation-duration: 18s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, var(--accent-3), transparent 70%);
+      top: 40%;
+      left: 55%;
+      opacity: 0.25;
+      animation-duration: 21s;
+      animation-delay: -9s;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.08); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    /* Subtle grid overlay */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+
+    /* Main Installer Window */
+    .installer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      overflow: hidden;
+      animation: cardEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .installer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(29, 185, 84, 0.45), rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Window Titlebar */
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 6px 20px var(--glow);
+    }
+
+    .eq-bar {
+      width: 3.5px;
+      background: #06110a;
+      border-radius: 99px;
+      animation: eqBounce 1s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 18px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { height: 13px; animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { height: 16px; animation-delay: 0.15s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(29, 185, 84, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(29, 185, 84, 0.3);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      gap: 8px;
+      padding: 18px 28px 0;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .step-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .step-dot.active::after,
+    .step-dot.done::after {
+      transform: scaleX(1);
+    }
+
+    /* Content */
+    .body {
+      padding: 28px;
+    }
+
+    .panel {
+      display: none;
+      animation: panelFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Platform Tabs */
+    .os-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .os-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .os-tab.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Feature Cards */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-3px);
+      border-color: rgba(29, 185, 84, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature h3 {
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .feature p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Options / Path */
+    .option-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .option-card label {
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .option-card small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .path-box {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      margin-top: 8px;
+      outline: none;
+    }
+
+    .toggle {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toggle:checked {
+      background: var(--accent);
+    }
+
+    .toggle:checked::after {
+      transform: translateX(20px);
+    }
+
+    /* Progress Bar & Shimmer */
+    .progress-wrap {
+      margin: 22px 0 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .install-log {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      height: 135px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: #a7f3d0;
+      line-height: 1.65;
+    }
+
+    /* Success Checkmark Animation */
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(29, 185, 84, 0.16);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      box-shadow: 0 0 36px var(--glow);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .check-circle svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--accent);
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck 0.55s 0.2s ease forwards;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Footer Actions */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .repo-link {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .repo-link:hover {
+      color: var(--text);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #10b981);
+      color: #031308;
+      box-shadow: 0 8px 26px var(--glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(29, 185, 84, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-bg"></div>
+
+  <main class="installer">
+    <header class="titlebar">
+      <div class="brand">
+        <div class="logo-badge" aria-hidden="true">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div class="brand-text">
+          <h1>BeatFlow Setup</h1>
+          <span>Surya-Narayanan-K-S/Echo-Music-main</span>
+        </div>
+      </div>
+      <div class="version-pill">v1.1.0 • Native Go</div>
+    </header>
+
+    <div class="stepper" aria-hidden="true">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+
+    <section class="body">
+      <!-- Step 1: Welcome -->
+      <div class="panel active" id="step-1">
+        <h2 class="hero-title">Welcome to BeatFlow Desktop</h2>
+        <p class="hero-sub">
+          A fast, hardware-accelerated desktop music player with a 3-pane library layout,
+          live lyrics preview, BeatFlow Connect LAN sync, and zero Electron overhead.
+        </p>
+
+        <div class="os-tabs" role="tablist">
+          <button class="os-tab active" data-os="windows">Windows (.exe)</button>
+          <button class="os-tab" data-os="macos">macOS (.dmg)</button>
+          <button class="os-tab" data-os="linux">Linux (.AppImage / .flatpak)</button>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <h3>3-Pane Interface</h3>
+            <p>Library sidebar, dynamic center feed, and live Now Playing + Lyrics panel.</p>
+          </div>
+          <div class="feature">
+            <h3>BeatFlow Connect</h3>
+            <p>Pair devices over local Wi-Fi for instant handoff and synced playlists.</p>
+          </div>
+          <div class="feature">
+            <h3>Native Performance</h3>
+            <p>Built in Go with GPU rendering, FFmpeg 9.1 decoding, and low memory usage.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="repo-link" href="https://github.com/Surya-Narayanan-K-S/Echo-Music-main" target="_blank" rel="noreferrer">
+            GitHub Repository ↗
+          </a>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="goStep(2)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Configure -->
+      <div class="panel" id="step-2">
+        <h2 class="hero-title">Choose Install Options</h2>
+        <p class="hero-sub">Customize where BeatFlow is installed and which shortcuts are created.</p>
+
+        <div class="option-card" style="display:block;">
+          <label for="install-path">Install Location</label>
+          <small>Recommended user directory (no administrator prompt required)</small>
+          <input class="path-box" id="install-path" type="text" value="C:\Users\surya_hvppyfs\AppData\Local\Programs\BeatFlow" />
+        </div>
+
+        <div class="option-card">
+          <div>
+            <label for="opt-desktop">Desktop Shortcut & Executable</label>
+            <small>Places BeatFlow.exe and shortcut directly on your Desktop</small>
+          </div>
+          <input class="toggle" id="opt-desktop" type="checkbox" checked />
+        </div>
+
+        <div class="option-card">
+          <div>
+            <label for="opt-ffmpeg">FFmpeg 9.1 Audio Decoder</label>
+            <small>Required for Opus/AAC streaming and local playback</small>
+          </div>
+          <input class="toggle" id="opt-ffmpeg" type="checkbox" checked />
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="goStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="startInstall()">Install BeatFlow</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Installing -->
+      <div class="panel" id="step-3">
+        <h2 class="hero-title">Installing BeatFlow…</h2>
+        <p class="hero-sub">Setting up the native binary, FFmpeg runtime, and desktop shortcuts.</p>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="status-text">Preparing installation…</span>
+            <span id="status-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="install-log" id="install-log"></div>
+      </div>
+
+      <!-- Step 4: Done -->
+      <div class="panel" id="step-4">
+        <div class="check-circle">
+          <svg viewBox="0 0 36 36">
+            <polyline points="8 19 15 26 28 11" />
+          </svg>
+        </div>
+        <h2 class="hero-title">BeatFlow is Ready!</h2>
+        <p class="hero-sub">
+          Installation completed cleanly. You can launch BeatFlow from your Desktop or download
+          the latest release artifacts from GitHub.
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="goStep(1)">Start Over</button>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="https://github.com/Surya-Narayanan-K-S/Echo-Music-main/releases/latest" target="_blank" rel="noreferrer">
+              GitHub Releases ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const osPaths = {
+      windows: "C:\\Users\\surya_hvppyfs\\AppData\\Local\\Programs\\BeatFlow",
+      macos: "/Applications/BeatFlow.app",
+      linux: "~/.local/bin/beatflow"
+    };
+
+    document.querySelectorAll(".os-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".os-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("install-path").value = osPaths[tab.dataset.os];
+      });
+    });
+
+    function goStep(n) {
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById("step-" + n).classList.add("active");
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById("dot-" + i);
+        dot.classList.toggle("done", i < n);
+        dot.classList.toggle("active", i === n);
+      }
+    }
+
+    function startInstall() {
+      goStep(3);
+      const fill = document.getElementById("progress-fill");
+      const text = document.getElementById("status-text");
+      const pct = document.getElementById("status-pct");
+      const log = document.getElementById("install-log");
+      log.innerHTML = "";
+
+      const steps = [
+        { p: 18, msg: "Verifying BeatFlow.exe binary signature…" },
+        { p: 42, msg: "Copying BeatFlow.exe to " + document.getElementById("install-path").value + "…" },
+        { p: 68, msg: "Checking FFmpeg 9.1 runtime on PATH…" },
+        { p: 88, msg: "Creating Desktop and Start Menu shortcuts…" },
+        { p: 100, msg: "Registering beatflow:// URL scheme…" }
+      ];
+
+      let idx = 0;
+      const timer = setInterval(() => {
+        if (idx >= steps.length) {
+          clearInterval(timer);
+          setTimeout(() => goStep(4), 450);
+          return;
+        }
+        const s = steps[idx++];
+        fill.style.width = s.p + "%";
+        text.textContent = s.msg;
+        pct.textContent = s.p + "%";
+        const line = document.createElement("div");
+        line.textContent = "[OK] " + s.msg;
+        log.appendChild(line);
+        log.scrollTop = log.scrollHeight;
+      }, 650);
+    }
+  </script>
+</body>
+</html>

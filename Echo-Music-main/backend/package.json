@@ -1,0 +1,12 @@
+{
+  "name": "beatflow-backend",
+  "version": "1.4.10",
+  "description": "BeatFlow Backend Services, Update APIs, and Audio Provider Extensions",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "author": "main",
+  "license": "GPL-3.0"
+}

@@ -1,0 +1,30 @@
+# BeatFlow GoDaddy Apache Configuration
+# Domain: beatflow.srecieee.org
+
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+
+# Enable CORS for in-app updates and API access
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# Correct MIME Types for Downloads
+AddType application/vnd.android.package-archive .apk
+AddType application/x-apple-diskimage .dmg
+AddType application/x-debian-package .deb
+AddType application/x-executable .AppImage
+AddType application/octet-stream .exe .zip .ipa .json
+
+# Deep Linking / SPA Routing for BeatLink
+RewriteRule ^watch$ index.html [L,QSA]
+RewriteRule ^playlist$ index.html [L,QSA]
+RewriteRule ^channel$ index.html [L,QSA]
+
+# Fallback for HTML5 pushState
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L,QSA]

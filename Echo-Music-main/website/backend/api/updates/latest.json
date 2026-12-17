@@ -1,0 +1,29 @@
+{
+  "tag_name": "v1.4.10",
+  "name": "BeatFlow v1.4.10",
+  "published_at": "2026-11-28T12:00:00Z",
+  "body": "## BeatFlow v1.4.10 Release Notes\n\n### What's New\n- Rebranded to BeatFlow with full multi-platform release suite.\n- Native centralized update and music sharing system via beatflow.srecieee.org.\n- Enhanced 320 kbps & Lossless Audio Extensions support.\n- Deep link audio playback with automated web routing.\n- High-resolution DSP and Axion audio equalizer optimizations.\n- Offline neural taste profile engine (BeatFlow Brain).\n\nMaintained by main.",
+  "html_url": "https://beatflow.srecieee.org",
+  "assets": [
+    {
+      "name": "beatflow-v1.4.10.apk",
+      "size": 34603008,
+      "browser_download_url": "https://beatflow.srecieee.org/downloads/beatflow-v1.4.10.apk"
+    },
+    {
+      "name": "beatflow-desktop-macos-arm64.dmg",
+      "size": 25165824,
+      "browser_download_url": "https://beatflow.srecieee.org/downloads/beatflow-desktop-macos-arm64.dmg"
+    },
+    {
+      "name": "beatflow-desktop-windows-x64.exe",
+      "size": 29360128,
+      "browser_download_url": "https://beatflow.srecieee.org/downloads/beatflow-desktop-windows-x64.exe"
+    },
+    {
+      "name": "beatflow-desktop-linux-x86_64.AppImage",
+      "size": 31457280,
+      "browser_download_url": "https://beatflow.srecieee.org/downloads/beatflow-desktop-linux-x86_64.AppImage"
+    }
+  ]
+}

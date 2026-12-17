@@ -1,0 +1,15 @@
+[
+  {
+    "tag_name": "v1.4.10",
+    "name": "BeatFlow v1.4.10",
+    "published_at": "2026-11-28T12:00:00Z",
+    "body": "## BeatFlow v1.4.10\n- Rebranded to BeatFlow maintained by main.\n- Full support for mobile, macOS, Linux, and Windows.\n- Centralized portal at beatflow.srecieee.org.",
+    "assets": [
+      {
+        "name": "beatflow-v1.4.10.apk",
+        "size": 34603008,
+        "browser_download_url": "https://beatflow.srecieee.org/downloads/beatflow-v1.4.10.apk"
+      }
+    ]
+  }
+]

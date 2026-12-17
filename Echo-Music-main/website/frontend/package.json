@@ -1,0 +1,15 @@
+{
+  "name": "beatflow-frontend",
+  "version": "1.4.10",
+  "description": "BeatFlow Black UI Web Frontend - beatflow.srecieee.org",
+  "scripts": {
+    "start": "node ../backend/server.js"
+  },
+  "keywords": [
+    "beatflow",
+    "frontend",
+    "web"
+  ],
+  "author": "main",
+  "license": "GPL-3.0"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "beatflow-frontend-root",
+  "version": "1.4.10",
+  "description": "BeatFlow Client Frontend Applications (Web, Desktop, Android)",
+  "scripts": {
+    "start:web": "node ../backend/server/server.js",
+    "start": "node ../backend/server/server.js"
+  },
+  "author": "main",
+  "license": "GPL-3.0"
+}

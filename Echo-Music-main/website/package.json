@@ -1,0 +1,17 @@
+{
+  "name": "beatflow-portal",
+  "version": "1.4.10",
+  "description": "Official BeatFlow Portal & Web Player - beatflow.srecieee.org",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "start:backend": "cd backend && npm start"
+  },
+  "keywords": [
+    "beatflow",
+    "music",
+    "portal"
+  ],
+  "author": "main",
+  "license": "GPL-3.0"
+}

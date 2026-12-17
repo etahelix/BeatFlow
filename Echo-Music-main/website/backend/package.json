@@ -1,0 +1,22 @@
+{
+  "name": "beatflow-backend",
+  "version": "1.4.10",
+  "description": "BeatFlow Backend Server & API - beatflow.srecieee.org",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "beatflow",
+    "backend",
+    "api",
+    "updates"
+  ],
+  "author": "main",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

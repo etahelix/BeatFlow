@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>BeatFlow — Stream Pure High-Fidelity Music Free</title>
+  <meta name="description"
+    content="BeatFlow is an ad-free music ecosystem with synchronized lyrics, high-res audio extensions, and dedicated apps for Android, Apple Mac, iOS, Linux, and Windows.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/jpeg" href="assets/beatflow-logo.jpg">
+</head>
+
+<body class="theme-black">
+
+  <!-- Subtle OLED Ambient Glows -->
+  <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       DESKTOP SIDEBAR (Visible on Desktop >= 901px)
+       ========================================================= -->
+  <aside class="desktop-sidebar" aria-label="Desktop Navigation">
+    <div class="sidebar-top">
+      <a href="/" class="brand">
+        <img src="assets/beatflow-logo.jpg" alt="BeatFlow Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-text">BeatFlow</span>
+          <span class="brand-sub">v<span class="dynamic-version-tag">1.4.10</span> · Pro Audio</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" id="desktop-sidebar-nav">
+        <span class="glass-slider glass-slider-vertical" aria-hidden="true"></span>
+        <div class="sidebar-group-label">Workspace</div>
+        <a href="#overview" class="sidebar-link active" data-section="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="#features" class="sidebar-link" data-section="features">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+          <span>Audio Architecture</span>
+        </a>
+
+        <div class="sidebar-group-label">Downloads</div>
+        <a href="#download-android" class="sidebar-link" data-section="download-android">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2.5" />
+            <line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <span>Android APK</span>
+        </a>
+        <a href="#download-apple" class="sidebar-link" data-section="download-apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="3" />
+            <line x1="10" y1="5" x2="14" y2="5" stroke-linecap="round" />
+          </svg>
+          <span>Apple iOS / iPadOS</span>
+        </a>
+        <a href="#download-mac" class="sidebar-link" data-section="download-mac">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" stroke-linecap="round" />
+            <line x1="12" y1="18" x2="12" y2="21" />
+          </svg>
+          <span>Apple Mac</span>
+        </a>
+        <a href="#download-linux" class="sidebar-link" data-section="download-linux">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+          <span>Linux</span>
+        </a>
+        <a href="#download-windows" class="sidebar-link" data-section="download-windows">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="8" height="8" rx="1" />
+            <rect x="13" y="3" width="8" height="8" rx="1" />
+            <rect x="3" y="13" width="8" height="8" rx="1" />
+            <rect x="13" y="13" width="8" height="8" rx="1" />
+          </svg>
+          <span>Windows</span>
+        </a>
+        <a href="#extensions" class="sidebar-link" data-section="extensions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Audio Extensions</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="server-status-card">
+        <span class="status-dot"></span>
+        <div>
+          <div class="status-title">beatflow.srecieee.org</div>
+          <div class="status-sub">All services operational</div>
+        </div>
+      </div>
+      <a href="#download-android" id="sidebar-quick-dl" class="btn-primary btn-full">Download BeatFlow</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       PHONE TOP APP BAR (Visible on Phone <= 900px)
+       ========================================================= -->
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <a href="/" class="brand">
+        <img src="assets/beatflow-logo.jpg" alt="BeatFlow Logo" class="brand-logo-sm" />
+        <div>
+          <span class="brand-text-sm">BeatFlow</span>
+          <span class="mobile-version-pill dynamic-version-tag">v1.4.10</span>
+        </div>
+      </a>
+      <a href="#download-android" id="mobile-header-dl" class="btn-primary btn-sm">Get APK</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SHELL (Adapts cleanly between Desktop & Phone UI)
+       ========================================================= -->
+  <div class="app-shell">
+
+    <!-- Desktop Top Utility Bar -->
+    <div class="desktop-topbar">
+      <div class="topbar-left">
+        <span class="topbar-badge">
+          <span class="dot"></span>
+          Release <strong class="dynamic-version-tag">v1.4.10</strong> · Ad-Free Hi-Res Audio
+        </span>
+      </div>
+      <div class="topbar-right">
+        <a href="downloads/beatflow-v1.4.10.apk" class="btn-primary btn-sm"
+          onclick="downloadPackage('beatflow-v1.4.10.apk', 'Android Universal')">Download APK</a>
+      </div>
+    </div>
+
+    <main class="main-content">
+
+      <!-- Dynamic Shared Music Notice Bar (Handles Deep Links) -->
+      <div id="shared-music-banner">
+        <div class="shared-info">
+          <span class="shared-icon">🎵</span>
+          <div>
+            <strong id="shared-title">Shared Music Link</strong>
+            <p class="shared-sub">Opened via beatflow.srecieee.org</p>
+          </div>
+        </div>
+        <div class="shared-actions">
+          <button id="shared-play-web-btn" class="btn-secondary btn-sm">▶ Listen in Browser</button>
+          <a id="shared-open-app-btn" class="btn-primary btn-sm">Open in BeatFlow App</a>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SECTION: OVERVIEW / HERO (Mobile Tab: home)
+           ===================================================== -->
+      <section id="overview">
+        <div class="hero-split-3d mobile-view active-mobile-view" data-mobile-view="home">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="dot"></span>
+              <span>Version <strong class="dynamic-version-tag">v1.4.10</strong> · Pure Black Edition</span>
+            </div>
+
+            <h1 class="hero-title">
+              The Future of <span class="text-gradient">Pure Audio</span><br>Without Limits.
+            </h1>
+
+            <p class="hero-subtitle">
+              Ad-free high-fidelity music streaming with real-time synchronized lyrics, bit-perfect USB DSP output,
+              320 kbps &amp; Lossless FLAC extensions across Android, iOS, Mac, Linux, and Windows.
+            </p>
+
+            <div class="hero-actions">
+              <a id="hero-primary-download" href="#download-android" class="btn-primary btn-lg">
+                <span>Download APK for Android</span>
+              </a>
+              <a href="#download-android" class="btn-secondary btn-lg mobile-only-inline" data-jump-mobile="apps">
+                <span>All Apps</span>
+              </a>
+            </div>
+
+            <!-- Simple One-Tap OS Download Pills -->
+            <div class="quick-os-row" aria-label="Quick Software Downloads">
+              <a href="downloads/beatflow-v1.4.10.apk" class="os-pill"
+                onclick="downloadPackage('beatflow-v1.4.10.apk', 'Android Universal')">
+                <span class="os-dot android"></span>Android
+              </a>
+              <a href="downloads/beatflow-desktop-macos-arm64.zip" class="os-pill"
+                onclick="downloadPackage('beatflow-desktop-macos-arm64.zip', 'Apple Mac Silicon')">
+                <span class="os-dot mac"></span>macOS
+              </a>
+              <a href="#download-apple" class="os-pill" data-jump-platform="download-apple">
+                <span class="os-dot ios"></span>iOS
+              </a>
+              <a href="downloads/beatflow-desktop-linux-x86_64.AppImage" class="os-pill"
+                onclick="downloadPackage('beatflow-desktop-linux-x86_64.AppImage', 'Linux AppImage')">
+                <span class="os-dot linux"></span>Linux
+              </a>
+              <a href="downloads/beatflow-desktop-windows-x64.exe" class="os-pill"
+                onclick="downloadPackage('beatflow-desktop-windows-x64.exe', 'Windows Installer')">
+                <span class="os-dot windows"></span>Windows
+              </a>
+            </div>
+
+            <div class="meta-badges">
+              <div class="meta-badge"><span class="check">✓</span> 100% Ad-Free</div>
+              <div class="meta-badge"><span class="check">✓</span> Open Source (GPL-3.0)</div>
+              <div class="meta-badge"><span class="check">✓</span> 320 kbps &amp; Lossless FLAC</div>
+              <div class="meta-badge"><span class="check">✓</span> Owner: <strong>main</strong></div>
+            </div>
+          </div>
+
+          <!-- 3D Interactive BeatFlow Device Showcase (Works on Phone & Desktop) -->
+          <div class="hero-3d-stage">
+            <div class="phone-3d-card tilt-3d" id="hero-3d-device">
+              <div class="phone-3d-notch"></div>
+              <div class="phone-3d-screen">
+                <div class="phone-3d-top">
+                  <img src="assets/beatflow-logo.jpg" alt="BeatFlow App" class="phone-3d-logo" />
+                  <div>
+                    <div class="phone-3d-title">BeatFlow</div>
+                    <div class="phone-3d-sub">OLED Pure Black · 24-bit DSP</div>
+                  </div>
+                  <span class="phone-3d-badge">FLAC</span>
+                </div>
+
+                <div class="phone-3d-art-box">
+                  <img src="assets/Echo-new.png" alt="BeatFlow Artwork" class="phone-3d-art" />
+                  <div class="phone-3d-wave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="phone-3d-track">
+                  <strong>Bit-Perfect Audio Engine</strong>
+                  <span>Axion DSP · Synced Lyrics · Zero Ads</span>
+                </div>
+
+                <div class="phone-3d-bar">
+                  <div class="phone-3d-fill"></div>
+                </div>
+
+                <div class="phone-3d-chips">
+                  <span>Android</span>
+                  <span>macOS</span>
+                  <span>iOS</span>
+                  <span>Linux</span>
+                  <span>Win</span>
+                </div>
+              </div>
+              <div class="phone-3d-float-chip chip-top">320 kbps / FLAC</div>
+              <div class="phone-3d-float-chip chip-bottom">USB DAC Bypass</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PLATFORM DOWNLOADS (Mobile Tab: apps)
+           ===================================================== -->
+      <div class="downloads-group mobile-view" data-mobile-view="apps">
+        <!-- Platform Filter Bar -->
+        <div class="tabs-nav-wrapper">
+          <div class="tabs-nav" id="platform-tabs-nav" role="tablist" aria-label="Platform Filter">
+            <span class="glass-slider glass-slider-pill" aria-hidden="true"></span>
+            <button class="tab-btn active" data-target="all">All</button>
+            <button class="tab-btn" data-target="download-android">Android</button>
+            <button class="tab-btn" data-target="download-apple">iOS</button>
+            <button class="tab-btn" data-target="download-mac">Mac</button>
+            <button class="tab-btn" data-target="download-linux">Linux</button>
+            <button class="tab-btn" data-target="download-windows">Windows</button>
+          </div>
+        </div>
+
+        <!-- SECTION 1: ANDROID APK -->
+        <section id="download-android" class="platform-section">
+          <div class="platform-header">
+            <div>
+              <h2 class="platform-title">BeatFlow for Android (APK)</h2>
+              <p class="platform-desc">Native Android client with Axion DSP, AutoEq, synced lyrics, and offline playback.</p>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="card featured">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">ANDROID · UNIVERSAL</span>
+                  <span class="tag-badge">Recommended</span>
+                </div>
+                <h3 class="card-title">BeatFlow Universal APK</h3>
+                <p class="card-description">Compatible with all Android 8.0+ devices. Includes all CPU architectures and full DSP suite.</p>
+                <ul class="spec-list">
+                  <li><span class="check">✓</span> Bit-perfect USB DAC &amp; Audio DSP</li>
+                  <li><span class="check">✓</span> Synchronized Lyrics &amp; Video Canvas</li>
+                  <li><span class="check">✓</span> BeatFlow Brain (Offline Taste Engine)</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">APK · v1.4.10 · Universal</span>
+                <a href="downloads/beatflow-v1.4.10.apk" class="btn-primary"
+                  onclick="downloadPackage('beatflow-v1.4.10.apk', 'Android Universal')">Download APK</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">ANDROID · ARM64-V8A</span>
+                  <span class="tag-badge badge-green">ARM64 Optimized</span>
+                </div>
+                <h3 class="card-title">BeatFlow ARM64-v8a</h3>
+                <p class="card-description">Slim build compiled specifically for 64-bit Android smartphones and tablets for peak efficiency.</p>
+                <ul class="spec-list">
+                  <li><span class="check">✓</span> Smaller install footprint</li>
+                  <li><span class="check">✓</span> Tuned for Snapdragon, Tensor, Dimensity</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">APK · v1.4.10 · arm64</span>
+                <a href="downloads/beatflow-v1.4.10-arm64.apk" class="btn-secondary"
+                  onclick="downloadPackage('beatflow-v1.4.10-arm64.apk', 'Android ARM64')">Download ARM64</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: APPLE iOS & iPadOS -->
+        <section id="download-apple" class="platform-section">
+          <div class="platform-header">
+            <div>
+              <h2 class="platform-title">BeatFlow for Apple (iOS &amp; iPadOS)</h2>
+              <p class="platform-desc">Stream on iPhone and iPad via Progressive Web App or native IPA sideload.</p>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="card featured">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">IOS · WEB APP</span>
+                  <span class="tag-badge">Instant Setup</span>
+                </div>
+                <h3 class="card-title">BeatFlow Web App (PWA)</h3>
+                <p class="card-description">Add BeatFlow to your iPhone or iPad Home Screen for fullscreen playback and lock-screen controls.</p>
+                <div class="code-box">
+                  <span>Safari &gt; Share &gt; Add to Home Screen</span>
+                </div>
+                <ul class="spec-list" style="margin-top:14px;">
+                  <li><span class="check">✓</span> Works on all iOS 15+ &amp; iPadOS devices</li>
+                  <li><span class="check">✓</span> Background audio &amp; Control Center</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">Web Audio · iOS 15+</span>
+                <a href="https://beatflow.srecieee.org" class="btn-primary">Launch Web App</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">IOS · SIDELOAD</span>
+                  <span class="tag-badge">IPA Package</span>
+                </div>
+                <h3 class="card-title">BeatFlow iOS IPA</h3>
+                <p class="card-description">Install natively on iOS via AltStore, SideStore, or TrollStore.</p>
+                <ul class="spec-list">
+                  <li><span class="check">✓</span> Native hardware audio decoding</li>
+                  <li><span class="check">✓</span> Offline caching engine</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">IPA · ~30 MB</span>
+                <a href="downloads/beatflow-ios.ipa" class="btn-secondary"
+                  onclick="downloadPackage('beatflow-ios.ipa', 'Apple iOS')">Download IPA</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: APPLE MAC -->
+        <section id="download-mac" class="platform-section">
+          <div class="platform-header">
+            <div>
+              <h2 class="platform-title">BeatFlow for Apple Mac (macOS)</h2>
+              <p class="platform-desc">High-performance native macOS client built in Go with zero Electron overhead.</p>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="card featured">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">MACOS · APPLE SILICON</span>
+                  <span class="tag-badge">M1 / M2 / M3 / M4</span>
+                </div>
+                <h3 class="card-title">macOS Apple Silicon</h3>
+                <p class="card-description">Engineered natively for ARM64 Macs with MacBook notch visualizer and menu bar controls.</p>
+                <ul class="spec-list">
+                  <li><span class="check">✓</span> Full-screen synced lyrics &amp; artwork</li>
+                  <li><span class="check">✓</span> Discord Rich Presence built-in</li>
+                  <li><span class="check">✓</span> Local MCP Server for automation</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">ZIP · ~34 MB · macOS 11+</span>
+                <a href="downloads/beatflow-desktop-macos-arm64.zip" class="btn-primary"
+                  onclick="downloadPackage('beatflow-desktop-macos-arm64.zip', 'Apple Mac Silicon')">Download ARM64</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">MACOS · INTEL</span>
+                  <span class="tag-badge">x86_64</span>
+                </div>
+                <h3 class="card-title">macOS Intel x86_64</h3>
+                <p class="card-description">Native desktop DMG for Intel-based MacBooks, iMacs, and Mac mini systems.</p>
+                <ul class="spec-list">
+                  <li><span class="check">✓</span> Hardware accelerated rendering</li>
+                  <li><span class="check">✓</span> Menu Bar playback control</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">DMG · ~25 MB · x86_64</span>
+                <a href="downloads/beatflow-desktop-macos-x64.dmg" class="btn-secondary"
+                  onclick="downloadPackage('beatflow-desktop-macos-x64.dmg', 'Apple Mac Intel')">Download DMG</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: LINUX -->
+        <section id="download-linux" class="platform-section">
+          <div class="platform-header">
+            <div>
+              <h2 class="platform-title">BeatFlow for Linux</h2>
+              <p class="platform-desc">Lightweight native audio player for Ubuntu, Debian, Fedora, Arch, and openSUSE.</p>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="card featured">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">LINUX · UNIVERSAL</span>
+                  <span class="tag-badge">AppImage</span>
+                </div>
+                <h3 class="card-title">Linux AppImage</h3>
+                <p class="card-description">Universal package that runs across Linux distributions without dependency conflicts.</p>
+                <div class="code-box">
+                  <span>chmod +x beatflow.AppImage &amp;&amp; ./beatflow.AppImage</span>
+                  <button class="copy-btn" data-copy="chmod +x beatflow.AppImage && ./beatflow.AppImage">Copy</button>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">AppImage · ~30 MB · glibc 2.31+</span>
+                <a href="downloads/beatflow-desktop-linux-x86_64.AppImage" class="btn-primary"
+                  onclick="downloadPackage('beatflow-desktop-linux-x86_64.AppImage', 'Linux AppImage')">Download AppImage</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">LINUX · DEBIAN / UBUNTU</span>
+                  <span class="tag-badge">.deb</span>
+                </div>
+                <h3 class="card-title">Debian / Ubuntu (.deb)</h3>
+                <p class="card-description">Standard Debian installer for Ubuntu, Linux Mint, Pop!_OS, and Debian.</p>
+                <div class="code-box">
+                  <span>sudo dpkg -i beatflow.deb</span>
+                  <button class="copy-btn" data-copy="sudo dpkg -i beatflow.deb">Copy</button>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">DEB · ~26 MB</span>
+                <a href="downloads/beatflow-desktop-linux.deb" class="btn-secondary"
+                  onclick="downloadPackage('beatflow-desktop-linux.deb', 'Linux DEB')">Download .deb</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: WINDOWS -->
+        <section id="download-windows" class="platform-section">
+          <div class="platform-header">
+            <div>
+              <h2 class="platform-title">BeatFlow for Windows</h2>
+              <p class="platform-desc">Native Windows 10 &amp; 11 client with system media transport controls.</p>
+            </div>
+          </div>
+
+          <div class="grid-cards">
+            <div class="card featured">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">WINDOWS · INSTALLER</span>
+                  <span class="tag-badge">Windows 10 / 11</span>
+                </div>
+                <h3 class="card-title">Windows 64-bit Installer</h3>
+                <p class="card-description">Standard installer package with auto-update integration and Start Menu shortcuts.</p>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">EXE · 64-bit</span>
+                <a href="downloads/beatflow-desktop-windows-x64.exe" class="btn-primary"
+                  onclick="downloadPackage('beatflow-desktop-windows-x64.exe', 'Windows Installer')">Download EXE</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <div class="card-header-row">
+                  <span class="card-platform-tag">WINDOWS · PORTABLE</span>
+                  <span class="tag-badge">Standalone ZIP</span>
+                </div>
+                <h3 class="card-title">Windows Portable ZIP</h3>
+                <p class="card-description">No installation required. Run directly from any folder or USB drive.</p>
+              </div>
+              <div class="card-footer">
+                <span class="file-info">ZIP · Standalone</span>
+                <a href="downloads/beatflow-desktop-windows-portable.zip" class="btn-secondary"
+                  onclick="downloadPackage('beatflow-desktop-windows-portable.zip', 'Windows Portable')">Download Portable</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================================
+           SECTION 6: EXTENSIONS (Mobile Tab: dsp)
+           ===================================================== -->
+      <section id="extensions" class="platform-section mobile-view" data-mobile-view="dsp">
+        <div class="platform-header">
+          <div>
+            <h2 class="platform-title">High-Resolution Audio Extensions</h2>
+            <p class="platform-desc">Add custom extension URLs in BeatFlow Settings → Extension to unlock 320 kbps and Lossless FLAC streams.</p>
+          </div>
+        </div>
+
+        <div class="grid-cards">
+          <div class="card">
+            <div class="card-top">
+              <div class="card-header-row">
+                <span class="card-platform-tag">EXTENSION · HIGH QUALITY</span>
+                <span class="tag-badge badge-amber">320 kbps</span>
+              </div>
+              <h3 class="card-title">320 kbps Audio Extension</h3>
+              <p class="card-description">Connects high-bitrate audio sources using your serverless worker for crisp playback.</p>
+              <div class="code-box">
+                <span>https://saavn.beatflow.srecieee.org</span>
+                <button class="copy-btn" data-copy="https://saavn.beatflow.srecieee.org">Copy URL</button>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="file-info">extensions/320kbs-extension</span>
+              <button class="btn-secondary copy-btn" data-copy="https://saavn.beatflow.srecieee.org">Copy Endpoint</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div class="card-header-row">
+                <span class="card-platform-tag">EXTENSION · STUDIO MASTER</span>
+                <span class="tag-badge badge-green">Lossless FLAC</span>
+              </div>
+              <h3 class="card-title">Lossless Hi-Res Extension</h3>
+              <p class="card-description">Stream studio-grade uncompressed FLAC audio directly inside BeatFlow.</p>
+              <div class="code-box">
+                <span>https://lossless.beatflow.srecieee.org</span>
+                <button class="copy-btn" data-copy="https://lossless.beatflow.srecieee.org">Copy URL</button>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="file-info">extensions/lossless-extension</span>
+              <button class="btn-secondary copy-btn" data-copy="https://lossless.beatflow.srecieee.org">Copy Endpoint</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           FEATURES OVERVIEW (Visible on Desktop & Mobile Home)
+           ===================================================== -->
+      <section id="features" class="features-section mobile-view active-mobile-view" data-mobile-view="home">
+        <div class="section-head">
+          <h2 class="section-title">Engineered for Pure Music</h2>
+          <p class="section-subtitle">Zero telemetry, studio DSP, and seamless cross-device playback.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">🎧</div>
+            <h3 class="feature-title">Axion DSP &amp; AutoEq</h3>
+            <p class="feature-desc">10-band parametric equalizer, bit-perfect USB DAC bypass, and headphone compensation presets.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">📝</div>
+            <h3 class="feature-title">Real-Time Synced Lyrics</h3>
+            <p class="feature-desc">Word-by-word animated lyrics with translation and romanization from LRCLIB, Kugou, and BetterLyrics.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">🧠</div>
+            <h3 class="feature-title">BeatFlow Brain</h3>
+            <p class="feature-desc">On-device neural recommendation engine that learns your taste privately without an account.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon-wrapper">🔗</div>
+            <h3 class="feature-title">Universal BeatLinks</h3>
+            <p class="feature-desc">Share any song or playlist via beatflow.srecieee.org that opens directly in-app or in browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <img src="assets/beatflow-logo.jpg" alt="BeatFlow" class="brand-logo-sm" />
+              <span class="brand-text">BeatFlow</span>
+            </div>
+            <p>Official BeatFlow music ecosystem portal. Built for pure listening, ad-free streaming, and multi-platform freedom.</p>
+            <p class="footer-owner">Owner &amp; Maintainer: main</p>
+          </div>
+          <div class="footer-col">
+            <h4>Platforms</h4>
+            <ul>
+              <li><a href="#download-android">Android APK</a></li>
+              <li><a href="#download-apple">Apple iOS</a></li>
+              <li><a href="#download-mac">Apple Mac</a></li>
+              <li><a href="#download-linux">Linux</a></li>
+              <li><a href="#download-windows">Windows</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Extensions</h4>
+            <ul>
+              <li><a href="#extensions">320 kbps Server</a></li>
+              <li><a href="#extensions">Lossless FLAC Server</a></li>
+              <li><a href="/api/updates/latest.json">Updates API</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="https://beatflow.srecieee.org">beatflow.srecieee.org</a></li>
+              <li><a href="#features">GPL-3.0 Open Source</a></li>
+              <li><a href="#features">100% On-Device Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 BeatFlow · All Rights Reserved · Maintained by <strong>main</strong></span>
+          <span>beatflow.srecieee.org</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PHONE BOTTOM NAVIGATION BAR (Visible on Phone <= 900px)
+       ========================================================= -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Phone Navigation">
+    <span class="glass-slider glass-slider-mobile" aria-hidden="true"></span>
+    <button class="mobile-nav-btn active" data-mobile-tab="home" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" data-mobile-tab="apps" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      <span>Apps</span>
+    </button>
+    <button class="mobile-nav-btn" data-mobile-tab="dsp" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
+      <span>DSP</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
